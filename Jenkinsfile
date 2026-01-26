@@ -1,7 +1,21 @@
-point 7 : 3 days prior 
-point 9: 15 dys you will get the amount
+pipeline {
+    agent any
 
-point 12
-
-
-point 33
+    stages {
+        stage('Build') {
+            steps {
+                script {
+                    if (env.BRANCH_NAME == 'dev') {
+                        echo 'Building in DEV'
+                    } else if (env.BRANCH_NAME == 'release') {
+                        echo 'Building in RELEASE'
+                    } else if (env.BRANCH_NAME == 'main') {
+                        echo 'Building in PRODUCTION'
+                    } else {
+                        echo "Building in ${env.BRANCH_NAME}"
+                    }
+                }
+            }
+        }
+    }
+}
